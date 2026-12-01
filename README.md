@@ -1,5 +1,7 @@
 # 🎬 SentimentScope — Sentiment Analysis with Transformers
 
+No black-box magic, just learning by building 🪄
+
 A hands-on project to build and customize a Transformer model for movie review sentiment classification using PyTorch.
 
 Part of my **Future AWS AI Programmer Nanodegree** journey.
@@ -17,36 +19,18 @@ The project uses a pre-trained BERT tokenizer (`bert-base-uncased`) to convert t
 
 ## 🏗️ Model Architecture
 
-The diagram illustrates the complete workflow, from raw movie reviews to sentiment predictions.
+The diagram shows the main stages of the model, from movie reviews to sentiment predictions.
 
 ```mermaid
 flowchart TD
-    A["🎬 IMDB Reviews"] --> B["BERT Tokenizer<br/>Max Length: 128"]
-    B --> C["Input IDs"]
-    C --> D["PyTorch Dataset & DataLoader<br/>Batch Size: 32"]
-    D --> E["Token + Positional Embeddings"]
-    E --> F["Transformer Blocks × 4"]
-    F --> G["Final Layer Normalization"]
-    G --> H["Mean Pooling"]
-    H --> I["Linear Classification Layer"]
-    I --> J["2 Output Logits"]
-    J --> K["Positive / Negative Prediction"]
-
-    subgraph TB["Inside Each Transformer Block"]
-        direction TB
-        L["Layer Normalization"]
-        M["Masked Multi-Head Self-Attention<br/>4 Heads"]
-        N["Residual Connection"]
-        O["Layer Normalization"]
-        P["FeedForward Network"]
-        Q["Residual Connection"]
-        L --> M --> N --> O --> P --> Q
-    end
-
-    F -.-> TB
+    A["🎬 IMDB Reviews"] --> B["BERT Tokenizer"]
+    B --> C["PyTorch Dataset & DataLoader"]
+    C --> D["Token + Positional Embeddings"]
+    D --> E["Transformer Blocks × 4"]
+    E --> F["Mean Pooling"]
+    F --> G["Linear Classification Layer"]
+    G --> H["Positive / Negative Prediction"]
 ```
-
-Each Transformer Block contains Masked Multi-Head Self-Attention, a FeedForward Network, Layer Normalization, and residual connections.
 
 ## ⚙️ Model Configuration
 
@@ -70,7 +54,7 @@ Each Transformer Block contains Masked Multi-Head Self-Attention, a FeedForward 
 4. **Data Loading** — Created a custom PyTorch Dataset and DataLoaders.
 5. **Model Building** — Implemented the Transformer architecture and its core components.
 6. **Training** — Trained the model and monitored validation accuracy.
-7. **Evaluation** — Evaluated the trained model on unseen test data.
+7. **Evaluation** — Evaluated the model on unseen test data.
 
 ## 📊 Results
 
@@ -98,7 +82,7 @@ The model achieved **76.61% test accuracy**, exceeding the project's target of 7
 ## 📓 Notebooks
 
 - **SentimentScope.ipynb:** The main project notebook, containing the implementation, experiments, training, and evaluation.
-- **Udacity_Starter_Notebook.ipynb:** The original Udacity starter notebook, included for anyone interested in reviewing the original project instructions and requirements. It is provided as a reference and is not completed.
+- **Udacity_Starter_Notebook.ipynb:** The original Udacity starter notebook, included for anyone interested in reviewing the original project instructions and requirements. It is provided in its original, incomplete form.
 
 ## 📁 Project Structure
 
@@ -106,17 +90,20 @@ The model achieved **76.61% test accuracy**, exceeding the project's target of 7
 SentimentScope/
 ├── README.md
 ├── .gitignore
-├── notebooks/
-│   ├── SentimentScope.ipynb
-│   └── Udacity_Starter_Notebook.ipynb
-└── data/
+└── notebooks/
+    ├── SentimentScope.ipynb
+    └── Udacity_Starter_Notebook.ipynb
 ```
 
 ## 📥 Dataset
 
 This project uses the [IMDB Movie Reviews Dataset](https://ai.stanford.edu/~amaas/data/sentiment/).
 
-Download the dataset and place the extracted `aclImdb` folder inside the `data/` directory before running the notebook.
+The dataset contains 50,000 movie reviews, equally divided into positive and negative reviews.
+
+The dataset is not included in this repository due to its file size.
+
+Download the dataset from the link above, extract it, and make sure the `aclImdb` folder is accessible from the notebook's working directory before running the notebook.
 
 ## 💡 Key Takeaways
 
@@ -124,9 +111,3 @@ Download the dataset and place the extracted `aclImdb` folder inside the `data/`
 - Gained hands-on experience with Self-Attention and Multi-Head Attention.
 - Learned how to work with PyTorch Datasets and DataLoaders.
 - Built, trained, and evaluated a deep learning classification model.
-
-## 🚀 Final Thoughts
-
-This project was not just about achieving an accuracy score. The main goal was to understand what happens behind the scenes and build the model from its core components.
-
-No black-box magic, just learning by building 🪄
