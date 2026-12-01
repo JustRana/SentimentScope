@@ -96,7 +96,7 @@ The model achieved **76.61% test accuracy**, exceeding the project's target of 7
 SentimentScope/
 ├── README.md
 ├── notebooks/
-│   ├── SentimentScope_Rana.ipynb
+│   ├── SentimentScope.ipynb
 │   └── Udacity_Starter_Notebook.ipynb
 └── data/
     └── aclImdb_v1.tar.gz
