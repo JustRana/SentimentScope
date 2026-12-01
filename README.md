@@ -129,4 +129,4 @@ Download the dataset and place the extracted `aclImdb` folder inside the `data/`
 
 This project was not just about achieving an accuracy score. The main goal was to understand what happens behind the scenes and build the model from its core components.
 
-No black-box magic, just learning by building! 🪄
+No black-box magic, just learning by building 🪄
